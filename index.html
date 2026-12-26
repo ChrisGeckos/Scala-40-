@@ -16,7 +16,7 @@
 @font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
 :root{color-scheme:light dark;--bg:light-dark(#a81228,#33070f);--on:#fff;--card:light-dark(#fff,#1e1517);--ink:light-dark(#1b1416,#f6eeee);--soft:light-dark(#665a5d,#b9a9ac);--red:light-dark(#c4122d,#ff7383);--line:light-dark(#ddd3d4,#4a383c);--fill:light-dark(#f5eeee,#2d2023);--btn:light-dark(#1b1416,#f6eeee);--btnt:light-dark(#fff,#1b1416);--gold:#ffc53d;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='52'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M18 0 36 26 18 52 0 26z' stroke-opacity='.10'/%3E%3Cpath d='M18 13 27 26 18 39 9 26z' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E")}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0;touch-action:manipulation}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}button{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;background:var(--bg) var(--pat) 50% 0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 main,header{max-width:1000px;margin:auto;padding:0 16px}
 h1,h2,.num{font-family:Rokkitt,Rockwell,Georgia,serif;line-height:1.05;margin:0}h1{font-size:clamp(40px,9vw,52px);color:var(--on)}h2{font-size:28px}
