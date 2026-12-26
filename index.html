@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Segnapunti Scala 40</title>
+<meta name="description" content="Segnapunti per Scala 40: smazzate, uscite, rientri e classifica.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta name="theme-color" content="#a81228" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#33070f" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Scala 40">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Rokkitt;font-weight:600;font-display:swap;src:url(fonts/rokkitt-600.woff2) format('woff2')}
+@font-face{font-family:Rokkitt;font-weight:700;font-display:swap;src:url(fonts/rokkitt-700.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:600;font-display:swap;src:url(fonts/figtree-600.woff2) format('woff2')}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#a81228,#33070f);--on:#fff;--card:light-dark(#fff,#1e1517);--ink:light-dark(#1b1416,#f6eeee);--soft:light-dark(#665a5d,#b9a9ac);--red:light-dark(#c4122d,#ff7383);--line:light-dark(#ddd3d4,#4a383c);--fill:light-dark(#f5eeee,#2d2023);--btn:light-dark(#1b1416,#f6eeee);--btnt:light-dark(#fff,#1b1416);--gold:#ffc53d;--pat:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='52'%3E%3Cg fill='none' stroke='%23fff'%3E%3Cpath d='M18 0 36 26 18 52 0 26z' stroke-opacity='.10'/%3E%3Cpath d='M18 13 27 26 18 39 9 26z' stroke-opacity='.07'/%3E%3C/g%3E%3C/svg%3E")}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg) var(--pat) 50% 0;color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main,header{max-width:1000px;margin:auto;padding:0 16px}
+h1,h2,.num{font-family:Rokkitt,Rockwell,Georgia,serif;line-height:1.05;margin:0}h1{font-size:clamp(40px,9vw,52px);color:var(--on)}h2{font-size:28px}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:10px;transition:transform .12s;border:1px solid var(--line);background:var(--card);font-weight:600;cursor:pointer}
+button:active:not(:disabled){transform:translateY(2px)}button.main{background:var(--red);color:light-dark(#fff,#1b1416);border-color:var(--red)}button.on{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+button.bare{background:var(--bg);border-color:#ffffff80;color:var(--on)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid light-dark(#1d5fd1,#8dbbff);outline-offset:2px}
+input[type=text],input[type=number]{width:100%;height:46px;font-size:16px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--fill)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.panel{background:var(--card);border-radius:18px;padding:22px 20px;margin-bottom:16px;box-shadow:0 6px 0 #00000030}
+.soft{color:var(--soft);font-size:14px}.err{color:var(--red);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:20px 22px}
+header.big{padding-bottom:0}
+#fan{position:relative;height:178px;width:320px;margin:0 auto;overflow:hidden;flex:none}
+#fan div{position:absolute;left:112px;top:22px;width:104px;height:150px;border-radius:10px;background:#fff;color:#c4122d;box-shadow:-3px 2px 0 #00000026;transform-origin:50% 190%;transform:rotate(var(--a));font:700 30px/1 Rokkitt,Rockwell,serif;padding:8px 9px}
+#fan svg{display:block;fill:#c4122d;width:20px;height:20px;margin-top:2px}#fan svg+svg{width:50px;height:50px;margin:12px auto 0}
+@media(min-width:640px){#fan{margin:0}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="s0" viewBox="0 0 24 24"><path d="M12 1.5C9.500 6 2.500 9.500 2.500 14.500a4.700 4.700 0 0 0 8.300 3L9 22.500h6l-1.800-5a4.700 4.700 0 0 0 8.300-3C21.500 9.500 14.500 6 12 1.500z"/></symbol>
+<symbol id="s1" viewBox="0 0 24 24"><path d="M12 22C8 17 2 13 2 7.800A5.300 5.300 0 0 1 12 5.500 5.300 5.300 0 0 1 22 7.800C22 13 16 17 12 22z"/></symbol>
+<symbol id="s2" viewBox="0 0 24 24"><path d="M12 1.500Q15 7.500 20 12 15 16.500 12 22.500 9 16.500 4 12 9 7.500 12 1.500z"/></symbol>
+<symbol id="s3" viewBox="0 0 24 24"><path d="M12 1.500a4.800 4.800 0 0 0-3.700 7.900 4.900 4.900 0 1 0 2.500 7.300L9 22.500h6l-1.800-5.800a4.900 4.900 0 1 0 2.500-7.300A4.800 4.800 0 0 0 12 1.500z"/></symbol></svg>
+<header id="hd"><h1>Scala 40</h1><div id="fan" aria-hidden="true"><div style="--a:-21deg">10<svg><use href="#s1"/></svg><svg><use href="#s1"/></svg></div><div style="--a:-7deg">J<svg><use href="#s1"/></svg><svg><use href="#s1"/></svg></div><div style="--a:7deg">Q<svg><use href="#s1"/></svg><svg><use href="#s1"/></svg></div><div style="--a:21deg">K<svg><use href="#s1"/></svg><svg><use href="#s1"/></svg></div></div><div class="row" id="top"></div></header>
+<style>
+#cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 10px;margin-bottom:18px}
+.pc{grid-column:span 2;position:relative;background:var(--card);border-radius:14px;padding:10px;display:flex;flex-direction:column;box-shadow:0 6px 0 #00000030}
+#cards[data-n="2"] .pc,#cards[data-n="4"] .pc,#cards[data-n="5"] .pc:nth-child(n+4){grid-column:span 3}
+.pc{--s:var(--ink)}.pc.r{--s:var(--red)}
+.face{position:relative;display:grid;place-content:center;min-height:178px;border:1.5px solid color-mix(in srgb,var(--s) 28%,transparent);border-radius:8px}
+.ix{position:absolute;left:7px;top:7px;font:700 22px/1 Rokkitt,Rockwell,serif;color:var(--s);text-align:center}.ix+.ix{left:auto;top:auto;right:7px;bottom:7px;transform:rotate(180deg)}
+.ix svg{display:block;width:16px;height:16px;margin:2px auto 0;fill:var(--s)}
+.pc .num{font-size:clamp(46px,13vw,76px);font-weight:700;text-align:center;color:var(--s)}
+.pc b{display:block;text-align:center;overflow-wrap:anywhere;font-size:17px;line-height:1.2;margin-top:10px}
+.pc .bar{height:8px;border-radius:4px;background:var(--line);margin:8px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:4px;background:var(--btn)}.near .bar i{background:var(--red)}
+.pc .soft{text-align:center;line-height:1.35}.pc .soft small{display:block;font-size:13px}.near .soft{color:var(--red);font-weight:700}
+.pc button{padding:6px 4px;margin-top:4px}
+.pc.out .face,.pc.out b{opacity:.45}.pc.win{outline:4px solid var(--gold)}
+.pill{position:absolute;z-index:1;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1b1416;font-size:13px;font-weight:700;line-height:1;padding:6px 10px;border-radius:20px;white-space:nowrap}
+.panel.w{background:var(--gold);color:#1b1416;text-align:center}.w h2{font-size:36px;text-wrap:balance;margin-top:10px}.w .row{justify-content:center}.w svg{width:26px;height:26px;fill:#1b1416}.w .rd{fill:#b00f27}.w button{background:#fff;color:#1b1416;border-color:#fff}.w button.main{background:#1b1416;border-color:#1b1416;color:#fff}
+@media(min-width:760px){#cards[data-n="4"]{grid-template-columns:repeat(12,minmax(0,1fr))}.face{min-height:210px}}
+.ic{width:44px;padding:0!important;display:inline-grid;place-content:center}.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.past td{font-size:17px}.past .up{font-weight:700;color:light-dark(#0b7a3b,#5fd68b)}.w .who{margin:12px 0}.w .who button{border:2px solid #1b1416}.w .who .off{background:none;border:2px dashed #1b141699;text-decoration:line-through;font-weight:400}.w button:disabled{opacity:.4}.past tfoot td{border-top:2px solid var(--ink);font-weight:700}
+#act{position:sticky;bottom:0;padding:10px 0;display:flex;gap:8px;z-index:2}#act button{min-height:56px;box-shadow:0 5px 0 #00000045}#act .main{flex:1;font-size:19px;font-weight:700;background:var(--gold);color:#1b1416;border-color:var(--gold)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:10px;font-variant-numeric:tabular-nums}th,td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}th{font-size:14px;border:0;max-width:90px;overflow:hidden;text-overflow:ellipsis}th:first-child,td:first-child{text-align:left}td small{color:var(--soft);font-size:13px;display:block}td.x{color:var(--red);font-weight:700}
+td button{padding:4px 12px}
+@media(max-width:600px){.panel:has(table){padding-inline:12px}th,td{padding-inline:3px}th{font-size:13px}td .ic{width:38px;min-height:44px}}
+.hd2{display:flex;align-items:center;justify-content:space-between;gap:8px}.hd2 button{flex:none}
+#hand{padding:14px 16px;margin:16px 0 0}#hand h3{font-size:16px;margin:12px 0 8px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:6px}.who button{padding:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}.seg button:first-child{border-radius:10px 0 0 10px}.seg button+button{border-radius:0 10px 10px 0}
+.hp{display:grid;grid-template-columns:minmax(0,1fr) 84px;align-items:center;gap:8px;padding:5px 5px 5px 0;border-radius:12px;border:2px solid transparent}.hp.act{border-color:var(--red);background:var(--fill)}
+.hp>button{border:0;background:none;text-align:left;padding:2px 8px;line-height:1.25;overflow-wrap:anywhere}.hp small{display:block;color:var(--soft);font-size:14px;font-weight:400}.hp small.x{color:var(--red);font-weight:700}
+.hp input{text-align:center;font-weight:700;font-size:20px!important;background:var(--card)!important;padding:0 4px!important;appearance:textfield;-moz-appearance:textfield}.hp input::-webkit-inner-spin-button{display:none}
+#kp{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.sum{display:flex;align-items:center;gap:8px;min-height:44px}.sum span{flex:1;line-height:1.3;font-size:15px}
+.keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 8px}.keys button{padding:0;min-height:48px;font:700 23px/1 Rokkitt,Rockwell,serif;box-shadow:0 3px 0 var(--line)}.keys .j{grid-column:span 2;color:var(--red)}
+@media(min-width:640px){.keys{grid-template-columns:repeat(7,minmax(0,1fr))}.keys .j{grid-column:auto}}
+#act.h{margin-bottom:8px}
+label.sw{display:flex;gap:12px;align-items:flex-start;padding:10px 0;cursor:pointer}label.sw input{width:22px;height:22px;flex:none;accent-color:var(--red);margin:1px 0 0}label.sw small{display:block;color:var(--soft);font-size:14px}
+fieldset{border:0;padding:0;margin:20px 0 0}legend{font-weight:700;padding:0;margin-bottom:8px}.nm svg{width:24px;height:24px;fill:var(--ink)}.nm svg.r{fill:var(--red)}.nm{display:grid;align-items:center;grid-template-columns:24px minmax(0,1fr) 44px 44px 44px;gap:6px;margin-bottom:8px}.nm button{padding:0}.nm .ic svg{width:22px;height:22px;fill:none}.nm input{padding:0 10px}
+</style>
+<main id="app"></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),clone=o=>JSON.parse(JSON.stringify(o));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const CARDS=['A','2','3','4','5','6','7','8','9','10','J','Q','K','Jolly'],val=c=>c==='A'?11:c==='Jolly'?25:+c||10;
+// back: -2 = si rientra sempre, finché non escono insieme tutti tranne uno; 0 e oltre = rientri massimi a testa
+// auto: il rientro scatta da solo (sempre vero nelle partite nuove); many: numero scelto a mano
+// ace: valore dell'asso rimasto da solo in mano: 1, 11, oppure 99 = 11 ma 1 per chi è a limite-2 (99 su 101)
+const CFG={v:5,limit:101,back:-2,auto:true,many:false,ace:11,dbl:true,no100:false};
+// S = ciò che si salva; D = bozza della schermata aperta
+let S={t:0,cfg:{...CFG},players:[],events:[],past:[]},D=null,view='setup',undo=[],ask='',err='',touched=false,store='';
+
+const norm=c=>{const n={...CFG,ace:c.ace1?1:11,...c,v:5,auto:true};if(!(c.v>=5))n.back=-2;delete n.ace1;return n};
+const lone=c=>c?.length===1&&c[0]==='A',aceVal=(cfg,pre)=>{const m=cfg.ace??(cfg.ace1?1:11);return m===99?(pre===cfg.limit-2?1:11):m};
+const handPts=(cards,cfg,pre)=>lone(cards)?aceVal(cfg,pre):cards.reduce((a,c)=>a+val(c),0);
+const entryPts=(e,dbl,cfg,pre)=>!e?0:e.no?100:(lone(e.cards)?aceVal(cfg,pre):e.v||0)*(dbl?2:1);
+
+function replay(g){
+  const st={};g.players.forEach(p=>st[p.id]={s:0,out:false,n:0});
+  const inG=()=>g.players.filter(p=>!st[p.id].out).map(p=>p.id),rows=[];
+  let deal=0,over=false;
+  for(const e of g.events){
+    const row={e,inb:inG(),pts:{},tot:{},pre:{},out:[],deal:g.players[deal]?.id};
+    if(e.k==='h'){
+      if(over){row.skip=true;rows.push(row);continue}
+      for(const id of row.inb){row.pre[id]=st[id].s;const p=id===e.win?0:entryPts(e.s[id],e.dbl,g.cfg,st[id].s);row.pts[id]=p;st[id].s+=p;row.tot[id]=st[id].s;if(st[id].s>=g.cfg.limit){st[id].out=true;row.out.push(id)}}
+      const rem=inG(),max=g.cfg.back;
+      row.re=rem.length>1&&(max===-2||g.cfg.auto)?row.out.filter(i=>max<0||st[i].n<max):[];
+      if(row.re.length){row.to=Math.max(...rem.map(i=>st[i].s));row.re.forEach(i=>{st[i].s=row.to;st[i].out=false;st[i].n++})}
+      do deal=(deal+1)%g.players.length;while(st[g.players[deal].id].out&&inG().length);
+      over=inG().length<=1;
+    }else if(st[e.p]?.out&&row.inb.length>1){
+      st[e.p].s=Math.max(...row.inb.map(i=>st[i].s));st[e.p].out=false;st[e.p].n++;row.to=st[e.p].s;
+    }else row.skip=true;
+    rows.push(row);
+  }
+  const left=inG();
+  return{st,rows,left,deal:g.players[deal]?.id,win:g.players.length>1&&left.length===1?left[0]:null};
+}
+const canBack=(R,id)=>R.st[id].out&&R.left.length>1&&(S.cfg.back<0||R.st[id].n<S.cfg.back);
+const name=id=>S.players.find(p=>p.id===id)?.n||'';
+
+/* salvataggio: copia sul dispositivo + archivio della pagina */
+let ref=null,ready=false,busy=false,again=false;
+// localStorage arriva sul disco con qualche secondo di ritardo: la copia in IndexedDB resiste anche a una chiusura forzata subito dopo
+let W=0,idb=null;
+const openIdb=()=>new Promise((ok,no)=>{const q=indexedDB.open('scala40',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)});
+const local=()=>{
+  W=Math.max(Date.now(),W+1);const x=clone({S,D,view,W});
+  try{localStorage.setItem('scala40',JSON.stringify(x))}catch{}
+  if(idb)try{idb.transaction('k','readwrite',{durability:'strict'}).objectStore('k').put(x,'stato')}catch{}
+};
+async function saved(){
+  let a=null,b=null;try{a=JSON.parse(localStorage.getItem('scala40'))}catch{}
+  try{b=await Promise.race([openIdb().then(d=>{idb=d;return new Promise((ok,no)=>{const q=d.transaction('k').objectStore('k').get('stato');q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}),new Promise(ok=>setTimeout(ok,2000))])}catch{}
+  return b&&(b.W||0)>(a?.W||0)?b:a;
+}
+async function push(){
+  if(!ref||!ready)return;if(busy){again=true;return}busy=true;
+  try{await ref.set(clone(S));store=''}catch{store='Salvato solo su questo dispositivo.'}
+  busy=false;status();if(again){again=false;push()}
+}
+const status=()=>{const e=$('store');if(e)e.textContent=store};
+function commit(ev){S.t=Math.max(Date.now(),S.t+1);if(ev)S.events=ev;local();push()}
+function change(ev){undo.push(clone(S.events));if(undo.length>40)undo.shift();commit(ev)}
+
+function newDraft(){D={kind:'setup',cfg:norm(S.cfg),names:S.players.length?S.players.map(p=>p.n):['','','']}}
+function openHand(id){
+  const R=replay(S),row=R.rows.find(r=>r.e.id===id),e=row?.e;
+  D={kind:'hand',id:id||null,ids:row?row.inb:R.left,win:e?.win||null,dbl:!!e?.dbl,s:{},pre:{},open:null};
+  D.ids.forEach(i=>{const x=e?.s[i];D.pre[i]=row?row.pre[i]:R.st[i].s;D.s[i]={v:lone(x?.cards)?aceVal(S.cfg,D.pre[i]):x?.v??'',no:!!x?.no,cards:[...(x?.cards||[])]}});
+  view='hand';err='';ask='';render();scrollTo(0,0);
+}
+
+const end=c=>c.back===-2?'all':c.many?'many':'one';
+function vSetup(){
+  const c=D.cfg,seg=(k,o)=>o.map(([v,t])=>`<button data-a="cfg" data-k="${k}" data-v="${v}" aria-pressed="${c[k]===v}" class="${c[k]===v?'on':''}">${t}</button>`).join('');
+  const sw=(k,t,d)=>`<label class="sw"><input type="checkbox" id="c-${k}" data-c="${k}" ${c[k]?'checked':''}><span>${t}<small>${d}</small></span></label>`;
+  return `<section class="panel"><h2>Nuova partita</h2>
+  <fieldset><legend>Giocatori, in ordine di tavolo</legend>${D.names.map((n,i)=>`<div class="nm"><svg aria-hidden="true" class="${i%4===1||i%4===2?'r':''}"><use href="#s${i%4}"/></svg><input type="text" id="n${i}" data-n="${i}" maxlength="20" autocomplete="off" aria-label="Nome giocatore ${i+1}" placeholder="Giocatore ${i+1}" value="${esc(n)}">${[[-1,'su','M5 14l7-7 7 7'],[1,'giù','M5 10l7 7 7-7']].map(([m,t,q])=>`<button class="ic" data-a="mv" data-i="${i}" data-m="${m}" aria-label="Sposta ${t} ${esc(n.trim()||`Giocatore ${i+1}`)}" ${D.names[i+m]===undefined?'disabled':''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${q}"/></svg></button>`).join('')}<button data-a="del" data-i="${i}" aria-label="Togli giocatore ${i+1}" ${D.names.length<3?'disabled':''}>✕</button></div>`).join('')}
+  ${D.names.length<6?'<button data-a="add">Aggiungi giocatore</button>':''}<p class="soft">Il primo dell’elenco dà le carte nella prima smazzata.</p></fieldset>
+  <fieldset><legend>Si esce a</legend><div class="row">${seg('limit',[101,151,201,301,501].map(v=>[v,v]))}</div></fieldset>
+  <fieldset><legend>Fine partita</legend><div class="row">${[['all','Tutti fuori'],['one','1 rientro'],['many','Scegli i rientri']].map(([v,t])=>`<button data-a="end" data-k="${v}" aria-pressed="${end(c)===v}" class="${end(c)===v?'on':''}">${t}</button>`).join('')}</div>
+  ${c.many?`<div class="row" style="margin-top:10px"><button class="ic" data-a="num" data-k="-1" aria-label="Un rientro in meno" ${c.back<1?'disabled':''}>−</button><span class="num" style="font-size:32px;min-width:44px;text-align:center" aria-live="polite">${c.back}</span><button class="ic" data-a="num" data-k="1" aria-label="Un rientro in più" ${c.back>19?'disabled':''}>+</button><span>${c.back===1?'rientro':'rientri'} a testa</span></div>`:''}
+  <p class="soft">${c.back===-2?'Chi esce rientra sempre. Vince chi resta quando, nella stessa smazzata, escono insieme tutti gli altri.':c.back===0?'Chi esce è fuori. Vince l’ultimo rimasto.':`Ognuno rientra al massimo ${c.back===1?'una volta':c.back+' volte'}, poi è fuori. Vince l’ultimo rimasto.`}${c.back?' Chi rientra riparte dal punteggio più alto degli avversari rimasti in gioco, senza contare il proprio.':''}</p></fieldset>
+  <fieldset><legend>Asso come ultima carta in mano</legend><div class="row">${seg('ace',[[1,'Vale 1'],[11,'Vale 11'],[99,`Vale 11, ma 1 a ${c.limit-2} punti`]])}</div><p class="soft">${c.ace===99?`Chi è esattamente a ${c.limit-2} paga 1 e resta in gioco a ${c.limit-1}. Tutti gli altri pagano 11.`:'Conta solo se l’asso è l’unica carta rimasta. Insieme ad altre carte vale sempre 11.'}</p></fieldset>
+  <fieldset><legend>Varianti</legend>${sw('dbl','La chiusura in mano raddoppia','Quando registri la smazzata indichi solo se la chiusura è normale o in mano: il doppio lo calcola l’app.')}${sw('no100','Chi non ha aperto paga 100','Aggiunge un tasto dedicato quando registri i punti.')}</fieldset>
+  ${err?`<p class="err" role="alert">${err}</p>`:''}
+  <div class="row" style="margin-top:20px"><button class="main" data-a="start">Inizia la partita</button>${S.players.length?'<button data-a="back">Torna alla partita</button>':''}</div>
+  ${S.players.length&&(S.events.length||S.past.length)?`<p class="soft">Iniziando una nuova partita ${S.events.length&&!replay(S).win?'si cancella quella in corso e ':''}si azzerano i punteggi delle partite finite. Per tenerli usa Rivincita a fine partita.</p>`:''}</section>`+vPast();
+}
+// punteggio di partita: ogni uscita vale -1; il vincitore prende la somma, in positivo, delle uscite degli avversari
+function result(){
+  const R=replay(S);if(!R.win)return null;
+  const out={};S.players.forEach(p=>out[p.id]=R.rows.filter(x=>x.out.includes(p.id)).length);
+  const sum=S.players.reduce((t,p)=>t+(p.id===R.win?0:out[p.id]),0);
+  return{d:Date.now(),w:name(R.win),p:S.players.map(p=>({n:p.n,v:p.id===R.win?sum:-out[p.id]}))};
+}
+function vPast(){
+  const now=result(),g=[...(now?[now]:[]),...S.past].reverse();if(!g.length)return'';
+  const ns=[...new Set(g.flatMap(x=>(x.p||[]).map(q=>q.n)))],f=v=>v>0?'+'+v:v<0?'−'+-v:'0',tot={};
+  g.forEach(x=>(x.p||[]).forEach(q=>tot[q.n]=(tot[q.n]||0)+ +q.v));
+  return `<section class="panel past"><h2>Partite finite</h2><div class="scroll"><table><thead><tr><th>Vince</th>${ns.map(n=>`<th title="${esc(n)}">${esc(n)}</th>`).join('')}</tr></thead><tbody>${g.map(x=>`<tr><td><strong>${esc(x.w)}</strong></td>${ns.map(n=>{const q=x.p?.find(q=>q.n===n);return `<td class="${q&&n===x.w?'up':''}">${q?f(+q.v):'–'}</td>`}).join('')}</tr>`).join('')}</tbody>
+  ${ns.length?`<tfoot><tr><td>Totale</td>${ns.map(n=>`<td class="${tot[n]>0?'up':''}">${f(tot[n])}</td>`).join('')}</tr></tfoot>`:''}</table></div></section>`;
+}
+function vGame(){
+  const R=replay(S),L=S.cfg.limit;let n=0;
+  const low=S.events.length&&!R.win?Math.min(...R.left.map(i=>R.st[i].s)):-1;
+  const cards=S.players.map((p,i)=>{const s=R.st[p.id],w=R.win===p.id,m=L-s.s,near=!s.out&&!w&&m<=25;
+    const ix=`<span class="ix" aria-hidden="true">${esc([...p.n][0].toUpperCase())}<svg><use href="#s${i%4}"/></svg></span>`,pill=w?'Vince':!R.win&&R.deal===p.id?'Dà le carte':'';
+    return `<article class="pc ${i%4===1||i%4===2?'r':''} ${s.out?'out':''} ${w?'win':''} ${near?'near':''}">${pill?`<span class="pill">${pill}</span>`:''}<div class="face">${ix}${ix}<div class="num">${s.s}</div></div>
+    <b>${esc(p.n)}</b><div class="bar"><i style="width:${Math.min(100,s.s/L*100)}%"></i></div>
+    ${canBack(R,p.id)?`<button data-a="re" data-p="${p.id}">Rientra a ${Math.max(...R.left.map(i=>R.st[i].s))}</button>`:`<span class="soft">${s.out?'Eliminato':`Esce fra ${m}`}${!s.out&&s.s===low?'<small>In testa</small>':''}${s.n?`<small>Rientri: ${s.n}${S.cfg.back>0?` su ${S.cfg.back}`:''}</small>`:''}</span>`}</article>`}).join('');
+  const rows=R.rows.map(r=>{
+    if(r.e.k==='r')return `<tr><td colspan="${S.players.length+1}">${r.skip?`Rientro di ${esc(name(r.e.p))} non più valido`:`${esc(name(r.e.p))} rientra a ${r.to}`}</td><td><button data-a="unre" data-i="${r.e.id}">Togli</button></td></tr>`;
+    if(r.skip)return `<tr><td>–</td><td colspan="${S.players.length}">Non conta: la partita era già finita</td><td><button data-a="unre" data-i="${r.e.id}">Togli</button></td></tr>`;
+    n++;return `<tr><td>${n}</td>${S.players.map(p=>r.pts[p.id]===undefined?'<td>–</td>':`<td class="${r.out.includes(p.id)?'x':''}"><small>${r.e.win===p.id?'chiude':'+'+r.pts[p.id]}</small><strong>${r.re?.includes(p.id)?r.to:r.tot[p.id]}</strong></td>`).join('')}<td><button data-a="edit" data-i="${r.e.id}" class="ic" aria-label="Modifica smazzata ${n}" title="Modifica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4.500L16.500 4l3.500 3.500L8.500 19zM14 6.500l3.500 3.500"/></svg></button></td></tr>`}).join('');
+  return `${R.win?`<section class="panel w" role="status"><div class="row" aria-hidden="true">${[0,1,2,3].map(i=>`<svg class="${i===1||i===2?'rd':''}"><use href="#s${i}"/></svg>`).join('')}</div><h2>Vince ${esc(name(R.win))} con ${R.st[R.win].s} punti</h2>${D?.kind==='again'?`<p style="margin:14px 0 0"><strong>Chi gioca la rivincita?</strong> Tocca un nome per toglierlo o rimetterlo.</p><div class="who">${D.list.map((x,i)=>`<button data-a="who" data-i="${i}" aria-pressed="${x.on}" class="${x.on?'':'off'}">${esc(x.n)}</button>`).join('')}</div><div class="row"><button class="main" data-a="go" ${D.list.filter(x=>x.on).length<2?'disabled':''}>Inizia la rivincita</button><button data-a="noagain">Indietro</button></div>`:`<div class="row" style="margin-top:14px"><button class="main" data-a="again">Rivincita</button><button data-a="new">Nuova partita</button></div>`}</section>`:''}
+  <div id="cards" data-n="${S.players.length}">${cards}</div>
+  ${ask==='new'?'<section class="panel" role="alert"><p style="margin-top:0">Vuoi chiudere la partita in corso? Quando inizi quella nuova si perdono i punti segnati e si azzerano i punteggi delle partite finite.</p><div class="row"><button class="main" data-a="new2">Prepara nuova partita</button><button data-a="noask">Continua a giocare</button></div></section>':''}
+  <section class="panel"><h2>Smazzate</h2>${rows?`<div class="scroll"><table><thead><tr><th>N.</th>${S.players.map(p=>`<th title="${esc(p.n)}">${esc(p.n)}</th>`).join('')}<th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="soft">Quando qualcuno chiude, registra la smazzata: qui vedrai punti e totali di ogni mano.</p>'}</section>${vPast()}
+  <div id="act" ${R.win?'style="position:static"':''}>${R.win?'':'<button class="main" data-a="hand">Registra smazzata</button>'}${undo.length?'<button data-a="undo">Annulla</button>':''}</div><p id="store" style="color:var(--on);margin:0;padding-bottom:12px;font-size:14px" role="status"></p>`;
+}
+const others=()=>D.ids.filter(i=>i!==D.win),filled=i=>D.s[i].no||+D.s[i].v>0;
+const nextOpen=()=>others().find(i=>!filled(i))||others()[0]||null;
+function effect(id){
+  const e=D.s[id],b=D.pre[id];if(!filled(id))return{t:`Ora a ${b}`,x:false};
+  const n=b+entryPts({v:+e.v,no:e.no,cards:e.cards},D.dbl,S.cfg,b),x=n>=S.cfg.limit;return{t:`${b} → ${x?'esce':n}`,x};
+}
+function vPad(){
+  const id=D.open,e=D.s[id];if(!e)return'';
+  const o=others(),nx=o.slice(o.indexOf(id)+1).find(i=>!filled(i))||o.find(i=>i!==id&&!filled(i));
+  const txt=e.no?'Non ha aperto: 100 punti':e.cards.length?`${e.cards.join(' + ')} = <strong>${+e.v}</strong>${lone(e.cards)?' (asso da solo)':''}`:+e.v?`Totale scritto: <strong>${+e.v}</strong>`:`Tocca le carte rimaste a <strong>${esc(name(id))}</strong>, o scrivi il totale`;
+  return `<div class="sum"><span aria-live="polite">${txt}</span>${filled(id)?`<button class="ic" data-a="c-" aria-label="Cancella ultima carta o totale"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h12v14H9l-6-7zM12.500 9.500l5 5M17.500 9.500l-5 5"/></svg></button>`:''}</div>
+  <div class="keys">${CARDS.map(c=>`<button data-a="c+" data-c="${c}" class="${c==='Jolly'?'j':''}" aria-label="Aggiungi ${c}, ${val(c)} punti">${c}</button>`).join('')}</div>
+  ${S.cfg.no100||nx?`<div class="row">${S.cfg.no100?`<button data-a="no" aria-pressed="${e.no}" class="${e.no?'on':''}">Non ha aperto</button>`:''}${nx&&filled(id)?`<button data-a="sel" data-p="${nx}" style="flex:1">Avanti: ${esc(name(nx))}</button>`:''}</div>`:''}`;
+}
+function vHand(){
+  const n=D.id?S.events.filter(e=>e.k==='h').findIndex(e=>e.id===D.id)+1:S.events.filter(e=>e.k==='h').length+1;
+  if(D.win&&(!D.open||D.open===D.win))D.open=nextOpen();
+  return `<section class="panel" id="hand"><div class="hd2"><h2>Smazzata ${n}</h2><button data-a="cancel" class="ic" aria-label="Chiudi senza salvare">✕</button></div>
+  <h3>Chi ha chiuso?</h3><div class="who">${D.ids.map(id=>`<button data-a="win" data-p="${id}" aria-pressed="${D.win===id}" class="${D.win===id?'on':''}">${esc(name(id))}</button>`).join('')}</div>
+  ${D.win?`${S.cfg.dbl!==false||D.dbl?`<div class="seg" role="group" aria-label="Tipo di chiusura">${[[0,'Normale'],[1,'In mano, x2']].map(([v,t])=>`<button data-a="dbl" data-k="${v}" aria-pressed="${+D.dbl===v}" class="${+D.dbl===v?'on':''}">${t}</button>`).join('')}</div>`:''}
+  <h3>Punti rimasti in mano</h3>${others().map((id,i,o)=>{const e=D.s[id],f=effect(id);return `<div class="hp ${D.open===id?'act':''}" data-r="${id}"><button data-a="sel" data-p="${id}" aria-pressed="${D.open===id}">${esc(name(id))}<small class="${f.x?'x':''}">${f.t}</small></button><input type="number" enterkeyhint="${i<o.length-1?'next':'done'}" min="1" max="999" id="v-${id}" data-v="${id}" aria-label="Punti in mano a ${esc(name(id))}" placeholder="–" value="${e.no?100:esc(e.v)}" ${e.no?'disabled':''}></div>`}).join('')}
+  <div id="kp">${vPad()}</div>`:''}
+  ${err?`<p class="err" role="alert" style="margin:10px 0 0">${err}</p>`:''}</section>
+  <div id="act" class="h">${D.win?'<button class="main" data-a="save">Salva smazzata</button>':''}${D.id?'<button data-a="rm">Elimina</button>':''}</div>`;
+}
+function render(){
+  if(view!=='setup'&&!S.players.length)view='setup';
+  if(view==='setup'&&D?.kind!=='setup')newDraft();
+  if(view==='hand'&&D?.kind!=='hand')view='game';
+  const f=document.activeElement,k=f?.dataset?.a&&{...f.dataset},y=scrollY;
+  $('app').innerHTML=view==='setup'?vSetup():view==='hand'?vHand():vGame();
+  $('fan').hidden=view!=='setup';$('hd').className=view==='setup'?'big':'';$('hd').hidden=view==='hand';
+  $('top').innerHTML=view==='game'?`<span style="color:var(--on)">Si esce a ${S.cfg.limit}</span><button class="bare" data-a="new">Nuova partita</button>`:'';
+  if(k){const m=[...document.querySelectorAll('[data-a]')].find(b=>Object.keys(k).every(x=>b.dataset[x]===k[x]));m?.focus({preventScroll:true})}
+  scrollTo(0,y);status();local();
+}
+function archive(){const x=result();if(x)S.past=[x,...S.past].slice(0,200)}
+
+const A={
+  add(){D.names.push('')},del(d){D.names.splice(+d.i,1)},end(d){const c=D.cfg;c.many=d.k==='many';c.back=d.k==='all'?-2:d.k==='one'?1:2},num(d){D.cfg.back=Math.min(20,Math.max(0,D.cfg.back+ +d.k))},
+  mv(d){const i=+d.i,j=i+ +d.m,n=D.names;[n[i],n[j]]=[n[j],n[i]];document.activeElement.dataset.i=j},cfg(d){D.cfg[d.k]=+d.v},
+  start(){
+    const n=D.names.map((x,i)=>x.trim()||`Giocatore ${i+1}`);
+    if(new Set(n.map(x=>x.toLowerCase())).size<n.length){err='Due giocatori hanno lo stesso nome: cambiane uno.';return}
+    S.past=[];S.cfg={...D.cfg};S.players=n.map(x=>({id:uid(),n:x}));undo=[];D=null;view='game';commit([]);scrollTo(0,0)},
+  back(){D=null;view='game'},
+  // rivincita: i punteggi continuano; si può togliere chi smette o rimettere chi aveva saltato un giro
+  again(){const l=S.players.map(p=>({n:p.n,on:true}));S.past.forEach(x=>(x.p||[]).forEach(q=>{if(!l.some(y=>y.n===q.n))l.push({n:q.n,on:false})}));D={kind:'again',list:l}},
+  who(d){D.list[+d.i].on=!D.list[+d.i].on},noagain(){D=null},
+  go(){const l=D.list.filter(x=>x.on).slice(0,6);archive();S.cfg=norm(S.cfg);S.players=l.map(x=>S.players.find(p=>p.n===x.n)||{id:uid(),n:x.n});undo=[];D=null;commit([]);scrollTo(0,0)},
+  new(){if(replay(S).win||!S.events.length)A.new2();else{ask='new'}},
+  new2(){ask='';newDraft();view='setup';scrollTo(0,0)},noask(){ask=''},
+  hand(){openHand()},edit(d){openHand(d.i)},
+  undo(){if(undo.length)commit(undo.pop())},
+  re(d){change([...S.events,{k:'r',id:uid(),p:d.p}])},
+  unre(d){change(S.events.filter(e=>e.id!==d.i))},
+  win(d){if(D.win!==d.p)D.dbl=false;D.win=d.p;D.open=nextOpen()},
+  dbl(d){D.dbl=d.k==='1'},
+  sel(d){D.open=d.p},
+  no(){const e=D.s[D.open];e.no=!e.no;e.v='';e.cards=[]},
+  'c+'(d){const e=D.s[D.open];e.no=false;if(e.cards.length<14)e.cards.push(d.c);e.v=handPts(e.cards,S.cfg,D.pre[D.open])},
+  'c-'(){const e=D.s[D.open];e.no=false;e.cards.pop();e.v=e.cards.length?handPts(e.cards,S.cfg,D.pre[D.open]):''},
+  cancel(){D=null;view='game'},
+  rm(){change(S.events.filter(e=>e.id!==D.id));D=null;view='game'},
+  save(){
+    if(!D.win){err='Manca chi ha chiuso.';return}
+    const bad=D.ids.find(i=>i!==D.win&&!D.s[i].no&&!(Number.isInteger(+D.s[i].v)&&+D.s[i].v>0&&+D.s[i].v<1000));
+    if(bad){D.open=bad;err=`Controlla i punti di ${esc(name(bad))}: mancano o non sono un numero intero da 1 in su.`;return}
+    const e={k:'h',id:D.id||uid(),win:D.win,dbl:D.dbl,s:{}};
+    D.ids.forEach(i=>{if(i!==D.win){const x=D.s[i];e.s[i]=x.no?{no:true}:{v:+x.v,cards:x.cards}}});
+    change(D.id?S.events.map(x=>x.id===D.id?e:x):[...S.events,e]);D=null;view='game';scrollTo(0,0)}
+};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||b.disabled)return;touched=true;err='';A[b.dataset.a](b.dataset);render()});
+document.addEventListener('input',ev=>{const t=ev.target,d=t.dataset;touched=true;
+  if(d.n)D.names[+d.n]=t.value;
+  else if(d.c)D.cfg[d.c]=t.checked;
+  else if(d.v&&D.s){const e=D.s[d.v],f=(e.v=t.value,e.cards=[],effect(d.v)),s=t.closest('.hp').querySelector('small');s.textContent=f.t;s.className=f.x?'x':'';$('kp').innerHTML=vPad()}
+  local()});
+
+document.addEventListener('focusin',ev=>{const id=ev.target.dataset?.v;if(!id||!D?.s||D.open===id)return;D.open=id;
+  document.querySelectorAll('.hp').forEach(x=>x.classList.toggle('act',x.dataset.r===id));$('kp').innerHTML=vPad()});
+
+// Invio: passa al prossimo avversario senza punti, poi al tasto Salva (in modifica scorre tutti in ordine)
+document.addEventListener('keydown',ev=>{const id=ev.target.dataset?.v;if(ev.key!=='Enter'||ev.isComposing||!id||!D?.s)return;ev.preventDefault();
+  const o=others(),dopo=o.slice(o.indexOf(id)+1),nx=dopo.find(i=>!filled(i))||o.find(i=>i!==id&&!filled(i))||(D.id&&dopo.find(i=>!D.s[i].no)),t=nx?$('v-'+nx):document.querySelector('[data-a=save]');
+  t.focus();if(nx)t.select()});
+
+async function connect(){
+  if(!window.claude)return;
+  try{
+    const db=await window.claude?.use?.('db');if(!db){store='Salvato solo su questo dispositivo.';status();return}
+    ref=db.doc('partite/attuale');
+    ref.onSnapshot(s=>{
+      const r=s.exists?s.data():null;if(!s.metadata?.fromCache)ready=true;
+      if(r&&r.t>S.t){S=clone(r);undo=[];
+        if(view==='setup'&&!touched&&S.players.length){D=null;view='game'}
+        if(view==='hand'&&!S.players.some(p=>D.ids.includes(p.id))){D=null;view='game'}
+        if(view==='game')render();else local()}
+      else if(ready&&S.t>(r?.t||0))push();
+    },()=>{store='Salvato solo su questo dispositivo.';status()});
+  }catch{store='Salvato solo su questo dispositivo.';status()}
+}
+async function start(h){
+  const y=await saved(),x=h?.S?h:y;W=y?.W||0;
+  if(x?.S?.players){S=x.S;D=x.D;view=x.view||'game';if(D?.kind==='setup')D.cfg=norm(D.cfg);if(D?.kind==='hand'&&!D.pre)D=null}
+  render();connect();
+}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,D,view}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{}); // chiede al browser di non cancellare i dati per fare spazio
+</script></body></html>
